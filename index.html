@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050706">
+<title>WINNIE // CHARACTER DATABASE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050706;--panel:#0b100d;--panel2:#101912;--green:#a6ff00;--green2:#65c900;--muted:#82917d;--line:rgba(166,255,0,.25);--red:#ff3b4e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#e6f0df;font-family:Consolas,"Courier New","Noto Sans TC",monospace;overflow-x:hidden;transition:box-shadow .2s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(166,255,0,.12) 4px);mix-blend-mode:screen}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
+body.glitch{box-shadow:inset 0 0 120px rgba(255,59,78,.55)}
+body.glitch .dot{background:var(--red);box-shadow:0 0 14px var(--red)}
+body.glitch .status{color:#ff6674}
+body.glitch .portrait{border-color:var(--red);box-shadow:0 0 32px rgba(255,59,78,.45);animation:shake .35s linear 2}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,-3px)}80%{transform:translate(4px,2px)}}
+@keyframes btn-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+a{color:inherit;text-decoration:none}
+.grid-bg{background-image:linear-gradient(rgba(166,255,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(166,255,0,.045) 1px,transparent 1px);background-size:34px 34px}
+header{min-height:100vh;padding:22px 6vw 70px;position:relative;display:flex;flex-direction:column}
+nav{max-width:1150px;width:100%;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:0 0 15px;color:var(--green);font-size:.72rem;letter-spacing:.15em;gap:12px}
+.status{display:flex;align-items:center;gap:9px;background:none;border:none;color:var(--green);font-family:inherit;font-size:.72rem;letter-spacing:.15em;cursor:pointer;padding:2px 4px;transition:.2s}
+.status:hover{opacity:.8}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulse 1.5s infinite;flex-shrink:0}
+@keyframes pulse{50%{opacity:.3}}
+.hero{width:100%;max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 330px;gap:55px;align-items:center;padding:65px 0}
+.kicker{color:var(--green);font-size:.72rem;letter-spacing:.22em}
+h1{font-family:"Dela Gothic One","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(4.2rem,11vw,8.2rem);line-height:.95;margin:22px 0 15px;color:var(--green);letter-spacing:.02em;text-shadow:0 0 24px rgba(166,255,0,.22)}
+.subname{color:#81917d;letter-spacing:.5em;font-size:.9rem}
+.classline{margin:35px 0 14px;color:#c8d7c1;font-size:.83rem}
+.intro{border-left:2px solid var(--green);padding:15px 20px;background:linear-gradient(90deg,rgba(166,255,0,.08),transparent);max-width:510px;line-height:1.9;color:#c2d0bb;font-size:1rem}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.tag{font-family:inherit;font-size:.68rem;color:var(--green);border:1px solid var(--line);padding:7px 11px;background:rgba(166,255,0,.04);letter-spacing:.1em;cursor:pointer;transition:.2s}
+.tag:hover{border-color:var(--green);background:rgba(166,255,0,.12)}
+.tag.active{border-color:var(--green);background:var(--green);color:#050706;font-weight:bold;box-shadow:0 0 18px rgba(166,255,0,.3)}
+.hero-side{display:flex;flex-direction:column;align-items:center;width:100%}
+.portrait{position:relative;width:100%;padding:10px;border:1px solid var(--green);background:#080c09;box-shadow:0 0 28px rgba(166,255,0,.12),inset 0 0 22px rgba(166,255,0,.06);cursor:pointer;user-select:none;transition:border-color .2s,box-shadow .2s}
+.portrait:before,.portrait:after{content:"";position:absolute;width:22px;height:22px;border-color:var(--green);border-style:solid;z-index:2}
+.portrait:before{top:-5px;left:-5px;border-width:2px 0 0 2px}.portrait:after{bottom:-5px;right:-5px;border-width:0 2px 2px 0}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:saturate(.82) contrast(1.08)}
+.portrait-label{display:flex;justify-content:space-between;color:var(--green);font-size:.62rem;letter-spacing:.13em;padding:10px 2px 1px}
+.scan{height:2px;background:var(--green);box-shadow:0 0 12px var(--green);position:absolute;left:10px;right:10px;top:10px;opacity:.65;animation:scan 4s linear infinite}
+@keyframes scan{0%{top:10px}100%{top:calc(100% - 38px)}}
+.warn-msg{margin-top:12px;min-height:1.2em;font-size:.72rem;color:#ff6674;letter-spacing:.08em;text-align:center;white-space:nowrap}
+.corner{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:.65rem;color:#71816b;letter-spacing:.2em}
+.section{padding:75px 6vw;position:relative;border-top:1px solid rgba(166,255,0,.15)}
+.section.is-hidden{display:none}
+.wrap{max-width:1150px;margin:auto}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:30px}
+.section-code{font-size:.68rem;color:var(--green);letter-spacing:.2em}
+h2{font-family:"Dela Gothic One","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(2rem,5.5vw,3.6rem);margin:8px 0 0;color:var(--green);letter-spacing:.01em}
+.section-note{color:var(--muted);font-size:.7rem;text-align:right}
+
+.animal-grid,.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:linear-gradient(110deg,#101811,#080b09);border:1px solid var(--line);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;transition:.2s}
+.card:hover{border-color:var(--green);box-shadow:0 0 22px rgba(166,255,0,.1);transform:translateY(-2px)}
+.card-main{min-width:0}
+.card-id{font-size:.62rem;color:var(--green2);letter-spacing:.15em;margin-bottom:8px}
+.name{font-size:1.02rem;font-weight:bold;color:#e6f0df;word-break:break-all}
+.card-mark{color:var(--green);font-size:.8rem;letter-spacing:.1em;flex-shrink:0}
+.card-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+/* 一鍵複製按鈕樣式 */
+.copy-btn{font-family:inherit;font-size:.62rem;letter-spacing:.12em;color:var(--green);background:rgba(166,255,0,.06);border:1px solid var(--line);padding:5px 9px;cursor:pointer;transition:.18s;flex-shrink:0}
+.copy-btn:hover{border-color:var(--green);background:rgba(166,255,0,.16)}
+.copy-btn.copied{background:var(--green);color:#050706;border-color:var(--green);font-weight:bold}
+.value-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* 展開卡片共用樣式（GAMES & FANDOM） */
+.game-list,.fandom-list{display:flex;flex-direction:column;gap:14px}
+.game-card,.fandom-card{background:linear-gradient(110deg,#101811,#080b09);border:1px solid var(--line);transition:.2s}
+.game-card:hover,.game-card[open],.fandom-card:hover,.fandom-card[open]{border-color:var(--green);box-shadow:0 0 22px rgba(166,255,0,.1)}
+.game-card summary,.fandom-card summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;user-select:none}
+.game-card summary::-webkit-details-marker,.fandom-card summary::-webkit-details-marker{display:none}
+.game-toggle,.fandom-toggle{font-size:.72rem;color:var(--green);letter-spacing:.12em;flex-shrink:0}
+.game-card[open] .game-toggle:after,.fandom-card[open] .fandom-toggle:after{content:"[-]"}
+.game-card:not([open]) .game-toggle:after,.fandom-card:not([open]) .fandom-toggle:after{content:"[+]"}
+.game-details{border-top:1px dashed var(--line);padding:16px 20px;background:rgba(166,255,0,.03);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.detail-item{display:flex;flex-direction:column;gap:6px}
+.detail-label{font-size:.62rem;color:var(--green2);letter-spacing:.16em}
+.detail-value{font-size:.98rem;color:#e6f0df;font-weight:bold;word-break:break-all;letter-spacing:.04em}
+
+.fandom-items{border-top:1px dashed var(--line);padding:16px 20px;background:rgba(166,255,0,.03);display:flex;flex-wrap:wrap;gap:9px}
+.fandom-chip{font-size:.86rem;color:#e6f0df;border:1px solid var(--line);background:rgba(166,255,0,.05);padding:7px 12px;letter-spacing:.04em}
+.fandom-chip.en-bold{font-family:"Dela Gothic One",sans-serif;font-weight:400;letter-spacing:.03em}
+
+.archive{background:radial-gradient(ellipse at 50% 0%,rgba(255,59,78,.12),transparent 50%),linear-gradient(180deg,#090b0a,#10080a 65%,#070607);border-top:1px solid rgba(255,59,78,.35);min-height:58vh;display:flex;align-items:center}
+.archive .section-code{color:#ff6674}
+.archive h2{color:#ff6674;text-shadow:0 0 18px rgba(255,59,78,.15)}
+.archive .section-note{color:#a27b7e}
+.locked{display:inline-block;border:1px solid rgba(255,59,78,.5);background:rgba(255,59,78,.06);color:#ff8992;padding:11px 15px;margin-top:20px;font-family:inherit;font-size:.68rem;letter-spacing:.15em;cursor:pointer;transition:.2s}
+.locked:hover{border-color:#ff6674;background:rgba(255,59,78,.14)}
+.locked.shake{animation:btn-shake .25s ease}
+.locked-reply{min-height:1.4em;margin-top:14px;font-size:.82rem;color:#ff9aa2;letter-spacing:.06em}
+footer{text-align:center;padding:22px;background:#050506;color:#566052;font-size:.62rem;letter-spacing:.18em;border-top:1px solid rgba(166,255,0,.12)}
+.blink{animation:blink 1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+@media(max-width:760px){header{padding:18px 6vw 60px}.hero{grid-template-columns:1fr;gap:34px;padding:55px 0 25px}.hero-side{width:min(75%,310px);margin:auto;grid-row:1}.hero-copy{text-align:left}.animal-grid,.account-grid{grid-template-columns:1fr;max-width:480px;margin:auto}.game-list,.fandom-list{max-width:480px;margin:auto}.card img{aspect-ratio:16/9}.section{padding:55px 6vw}.section-head{align-items:start;flex-direction:column}.section-note{text-align:left}.corner{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="grid-bg" id="top">
+  <nav>
+    <span>W//SYSTEM　PERSONAL DATABASE</span>
+    <button type="button" class="status" id="status-btn" onclick="cycleStatus()" title="點一下切換狀態">
+      <i class="dot"></i> <span id="status-text">SYSTEM ONLINE</span>
+    </button>
+  </nav>
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="kicker">CHARACTER SELECT　/　PLAYER 001</div>
+      <h1>溫溫</h1>
+      <div class="subname">W I N N I E</div>
+      <div class="classline">▶ USER PROFILE INITIALIZED</div>
+      <div class="intro">Hello, it's wen wen :З</div>
+      <div class="tags">
+        <button type="button" class="tag" data-target="animals" onclick="toggleSection('animals', this)">ANIMALS</button>
+        <button type="button" class="tag" data-target="games" onclick="toggleSection('games', this)">GAMES</button>
+        <button type="button" class="tag" data-target="fandom" onclick="toggleSection('fandom', this)">FANDOM</button>
+        <button type="button" class="tag" data-target="accounts" onclick="toggleSection('accounts', this)">ACCOUNTS</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="portrait" id="avatar-box" onclick="pokeAvatar()">
+        <div class="scan"></div>
+        <img src="https://r2.uploads.tw/2026/12/blWIMR1IJR.webp" alt="溫溫選擇的個人頭像">
+        <div class="portrait-label"><span id="avatar-left">PLAYER AVATAR</span><span id="avatar-right">NO.001</span></div>
+      </div>
+      <div class="warn-msg" id="warn-msg"></div>
+    </div>
+  </div>
+  <a class="corner" href="#archive">▼　SCROLL TO ACCESS DATABASE</a>
+</header>
+
+<main>
+<section class="section grid-bg is-hidden" id="animals">
+ <div class="wrap">
+  <div class="section-head"><div><div class="section-code">DATABASE / MODULE 01</div><h2>ANIMALS</h2></div><div class="section-note">REGISTERED COMPANIONS<br>13 RECORDS FOUND</div></div>
+  <div class="animal-grid">
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 001</div><div class="name">貝爾 / BELLE</div></div><span class="card-mark">DOG</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 002</div><div class="name">啾比 / JUBI</div></div><span class="card-mark">BIRD</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 003</div><div class="name">灰塵 / DUST</div></div><span class="card-mark">BIRD</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 004</div><div class="name">阿啾 / A-CHIU</div></div><span class="card-mark">BIRD</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 005</div><div class="name">馬爾 / MAL</div></div><span class="card-mark">BIRD</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 006</div><div class="name">奈斯 / NICE</div></div><span class="card-mark">BIRD</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 007</div><div class="name">小黑黑 / BLACKIE</div></div><span class="card-mark">RAT</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 008</div><div class="name">小捲毛 / CURLY</div></div><span class="card-mark">RAT</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 009</div><div class="name">叭噗 / PAPU</div></div><span class="card-mark">HAMSTER</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 010</div><div class="name">阿比 / ABI</div></div><span class="card-mark">HAMSTER</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 011</div><div class="name">熊寶 / BEAR</div></div><span class="card-mark">HAMSTER</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 012</div><div class="name">火龍果 / DRAGONFRUIT</div></div><span class="card-mark">HAMSTER</span></article>
+   <article class="card"><div class="card-main"><div class="card-id">ANIMAL FILE // 013</div><div class="name">小白 / SNOW</div></div><span class="card-mark">HAMSTER</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="section grid-bg is-hidden" id="games">
+ <div class="wrap">
+  <div class="section-head"><div><div class="section-code">DATABASE / MODULE 02</div><h2>GAMES</h2></div><div class="section-note">PLAYER IDENTIFIERS<br>CLICK TO EXPAND DETAILS</div></div>
+  <div class="game-list">
+   <details class="game-card">
+    <summary>
+     <div class="card-main"><div class="card-id">GAME FILE // 001</div><div class="name">三角洲行動</div></div>
+     <span class="game-toggle">ID </span>
+    </summary>
+    <div class="game-details">
+     <div class="detail-item">
+      <span class="detail-label">PLAYER ID</span>
+      <div class="value-row">
+       <span class="detail-value">81513456644769279835</span>
+       <button type="button" class="copy-btn" onclick="copyText('81513456644769279835', this)">COPY</button>
+      </div>
+     </div>
+     <div class="detail-item"><span class="detail-label">NICKNAME</span><span class="detail-value">諾溫溫</span></div>
+    </div>
+   </details>
+
+   <details class="game-card">
+    <summary>
+     <div class="card-main"><div class="card-id">GAME FILE // 002</div><div class="name">傳說對決</div></div>
+     <span class="game-toggle">ID </span>
+    </summary>
+    <div class="game-details">
+     <div class="detail-item">
+      <span class="detail-label">PLAYER ID</span>
+      <div class="value-row">
+       <span class="detail-value">1546588329870442</span>
+       <button type="button" class="copy-btn" onclick="copyText('1546588329870442', this)">COPY</button>
+      </div>
+     </div>
+     <div class="detail-item"><span class="detail-label">NICKNAME</span><span class="detail-value">玻璃心</span></div>
+    </div>
+   </details>
+
+   <details class="game-card">
+    <summary>
+     <div class="card-main"><div class="card-id">GAME FILE // 003</div><div class="name">Roblox</div></div>
+     <span class="game-toggle">ID </span>
+    </summary>
+    <div class="game-details">
+     <div class="detail-item">
+      <span class="detail-label">PLAYER ID</span>
+      <div class="value-row">
+       <span class="detail-value">nullwynn</span>
+       <button type="button" class="copy-btn" onclick="copyText('nullwynn', this)">COPY</button>
+      </div>
+     </div>
+     <div class="detail-item"><span class="detail-label">NICKNAME</span><span class="detail-value">whimsy</span></div>
+    </div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section class="section grid-bg is-hidden" id="fandom">
+ <div class="wrap">
+  <div class="section-head"><div><div class="section-code">DATABASE / MODULE 03</div><h2>FANDOM</h2></div><div class="section-note">FAVORITE WORKS<br>4 CATEGORIES · 31 ENTRIES</div></div>
+  <div class="fandom-list">
+   <details class="fandom-card">
+    <summary>
+     <div class="card-main"><div class="card-id">FANDOM // ANIME</div><div class="name">動漫：</div></div>
+     <span class="fandom-toggle">9 ITEMS </span>
+    </summary>
+    <div class="fandom-items">
+     <span class="fandom-chip">少女終末旅行</span>
+     <span class="fandom-chip">鏈鋸人</span>
+     <span class="fandom-chip">從零開始的異世界生活</span>
+     <span class="fandom-chip">來自深淵</span>
+     <span class="fandom-chip">七大罪</span>
+     <span class="fandom-chip">至不滅的你</span>
+     <span class="fandom-chip">地缚少年花子君</span>
+     <span class="fandom-chip">約定的夢幻島</span>
+     <span class="fandom-chip">賽博朋克</span>
+    </div>
+   </details>
+
+   <details class="fandom-card">
+    <summary>
+     <div class="card-main"><div class="card-id">FANDOM // BOOKS</div><div class="name">書：</div></div>
+     <span class="fandom-toggle">3 ITEMS </span>
+    </summary>
+    <div class="fandom-items">
+     <span class="fandom-chip">波西傑克森</span>
+     <span class="fandom-chip">哈利波特</span>
+     <span class="fandom-chip">暮光之城</span>
+    </div>
+   </details>
+
+   <details class="fandom-card">
+    <summary>
+     <div class="card-main"><div class="card-id">FANDOM // MOVIES &amp; SERIES</div><div class="name">電影／影集：</div></div>
+     <span class="fandom-toggle">6 ITEMS </span>
+    </summary>
+    <div class="fandom-items">
+     <span class="fandom-chip">銀翼殺手</span>
+     <span class="fandom-chip">馬男波傑克</span>
+     <span class="fandom-chip">瑞克與莫蒂</span>
+     <span class="fandom-chip">狼行者</span>
+     <span class="fandom-chip">馴龍高手</span>
+     <span class="fandom-chip">這間飯店愛搞鬼</span>
+    </div>
+   </details>
+
+   <details class="fandom-card">
+    <summary>
+     <div class="card-main"><div class="card-id">FANDOM // GAMES</div><div class="name">遊戲：</div></div>
+     <span class="fandom-toggle">13 ITEMS </span>
+    </summary>
+    <div class="fandom-items">
+     <span class="fandom-chip">消逝的光芒</span>
+     <span class="fandom-chip">方舟進化／飛升</span>
+     <span class="fandom-chip">決勝時刻</span>
+     <span class="fandom-chip">薩爾達</span>
+     <span class="fandom-chip en-bold">Minecraft</span>
+     <span class="fandom-chip en-bold">Undertale</span>
+     <span class="fandom-chip">恐懼之泣</span>
+     <span class="fandom-chip">她和她的她</span>
+     <span class="fandom-chip">心跳文學部</span>
+     <span class="fandom-chip">主播女孩重度依賴</span>
+     <span class="fandom-chip">哈迪斯</span>
+     <span class="fandom-chip">森林之子</span>
+     <span class="fandom-chip">綠色地獄</span>
+    </div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section class="section grid-bg is-hidden" id="accounts">
+ <div class="wrap">
+  <div class="section-head"><div><div class="section-code">DATABASE / MODULE 04</div><h2>ACCOUNTS</h2></div><div class="section-note">溫溫的其他帳號<br>3 RECORDS FOUND</div></div>
+  <div class="account-grid">
+   <article class="card">
+    <div class="card-main"><div class="card-id">ACCOUNT FILE // 001</div><div class="name">nullwynn</div></div>
+    <div class="card-actions"><span class="card-mark">TIKTOK</span><button type="button" class="copy-btn" onclick="copyText('nullwynn', this)">COPY</button></div>
+   </article>
+   <article class="card">
+    <div class="card-main"><div class="card-id">ACCOUNT FILE // 002</div><div class="name">nullwynn</div></div>
+    <div class="card-actions"><span class="card-mark">DISCORD</span><button type="button" class="copy-btn" onclick="copyText('nullwynn', this)">COPY</button></div>
+   </article>
+   <article class="card">
+    <div class="card-main"><div class="card-id">ACCOUNT FILE // 003</div><div class="name">79_vwv_33</div></div>
+    <div class="card-actions"><span class="card-mark">ART ACCOUNT</span><button type="button" class="copy-btn" onclick="copyText('79_vwv_33', this)">COPY</button></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section archive" id="archive">
+ <div class="wrap">
+  <div class="section-code">RESTRICTED AREA　/　ACCESS DENIED</div>
+  <h2>CLASSIFIED DATA<span class="blink">_</span></h2>
+  <div class="section-note" style="text-align:left">MORE FILES WILL BE ADDED IN THE FUTURE.</div>
+  <button type="button" class="locked" id="locked-btn" onclick="clickLocked()">▣　ARCHIVE LOCKED　//　COMING SOON</button>
+  <div class="locked-reply" id="locked-reply"></div>
+ </div>
+</section>
+</main>
+<footer>W//SYSTEM　·　END OF CURRENT DATA　·　WINNIE</footer>
+<script>
+function toggleSection(id, btn){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const isHidden = el.classList.toggle('is-hidden');
+  btn.classList.toggle('active', !isHidden);
+  if(!isHidden){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+/* 彩蛋 2：右上角狀態切換 */
+const statuses = ['SYSTEM ONLINE', 'SLEEPING... ZZZ', 'EATING EDAMAME', 'AFK // GAMING'];
+let statusIdx = 0;
+let isGlitching = false;
+function cycleStatus(){
+  if(isGlitching) return;
+  statusIdx = (statusIdx + 1) % statuses.length;
+  document.getElementById('status-text').textContent = statuses[statusIdx];
+}
+
+/* 彩蛋 1：連點頭像 5 下觸發系統異常 */
+let pokeCount = 0;
+let pokeTimer = null;
+function pokeAvatar(){
+  if(isGlitching) return;
+  pokeCount++;
+  clearTimeout(pokeTimer);
+  if(pokeCount >= 5){
+    isGlitching = true;
+    pokeCount = 0;
+    const warn = document.getElementById('warn-msg');
+    document.body.classList.add('glitch');
+    document.getElementById('status-text').textContent = 'STOP POKING ME';
+    document.getElementById('avatar-left').textContent = 'SYSTEM ERROR';
+    document.getElementById('avatar-right').textContent = '>:(';
+    warn.textContent = '[WARN] 溫溫正在盯著你看...';
+    setTimeout(() => {
+      document.body.classList.remove('glitch');
+      document.getElementById('status-text').textContent = statuses[statusIdx];
+      document.getElementById('avatar-left').textContent = 'PLAYER AVATAR';
+      document.getElementById('avatar-right').textContent = 'NO.001';
+      warn.textContent = '';
+      isGlitching = false;
+    }, 3000);
+  } else {
+    pokeTimer = setTimeout(() => { pokeCount = 0; }, 1200);
+  }
+}
+
+/* 彩蛋 3：CLASSIFIED DATA 鎖住按鈕吐槽 */
+const lockedMsgs = [
+  'ACCESS DENIED: 你沒有權限 (¬_¬)',
+  '就跟你說鎖住了還點！',
+  '真的沒有藏東西啦...',
+  '再點一次看看？',
+  '你的手是不會痠嗎 (・_・;)',
+  '好吧快要被你點壞了...',
+  '好啦給你一顆空氣糖果 🍬'
+];
+let lockedClicks = 0;
+function clickLocked(){
+  const btn = document.getElementById('locked-btn');
+  const reply = document.getElementById('locked-reply');
+  btn.classList.remove('shake');
+  void btn.offsetWidth;
+  btn.classList.add('shake');
+  const msg = lockedMsgs[Math.min(lockedClicks, lockedMsgs.length - 1)];
+  reply.textContent = msg;
+  lockedClicks++;
+}
+
+/* 一般一鍵複製 */
+function copyText(text, btn){
+  const done = () => {
+    const original = btn.dataset.orig || btn.textContent;
+    btn.dataset.orig = original;
+    btn.textContent = 'COPIED!';
+    btn.classList.add('copied');
+    clearTimeout(btn._resetTimer);
+    btn._resetTimer = setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 1500);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  cb();
+}
+</script>
+</body>
+</html>
